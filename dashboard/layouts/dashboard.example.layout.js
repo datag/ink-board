@@ -43,7 +43,7 @@ export default {
       modifier: (widget, vars) => {
         const cents = Number(vars.tibber_price) * 100;
         if (isNaN(cents)) return {};
-        return { fill: cents <= 0 ? '#000000' : cents >= 28 ? '#ff0000' : '#ffffff' };
+        return { fill: cents <= 0 ? '#000000' : cents >= 30 ? '#ff0000' : '#ffffff' };
       } },
     // Price in cents — suffix ¢; fg: white <=0 or >=28, red >=25, else black
     { type: "text", x: 152, y: 9, text: "{tibber_price}",  fontSize: 16, color: "#000000", fontFamily: "Press Start 2P", textAnchor: 'end',
