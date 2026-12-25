@@ -38,21 +38,21 @@ export default {
 
     // ── Left column: Tibber ─────────────────────────────────────────────────
     { type: "text", x: 2, y: 3, text: "\uF26A" /* \uF172 */, fontSize: 24,  color: "#000000", fontFamily: "iconfont" },
-    // Price background: black-inverted <=0, red-inverted >=28, else white
+    // Price background: black-inverted <=0, red-inverted >=35, else white
     { type: "rect", x: 35, y: 6, w: 123, h: 22, fill: "#ffffff",
       modifier: (widget, vars) => {
         const cents = Number(vars.tibber_price) * 100;
         if (isNaN(cents)) return {};
-        return { fill: cents <= 0 ? '#000000' : cents >= 30 ? '#ff0000' : '#ffffff' };
+        return { fill: cents <= 0 ? '#000000' : cents >= 35 ? '#ff0000' : '#ffffff' };
       } },
-    // Price in cents — suffix ¢; fg: white <=0 or >=28, red >=25, else black
+    // Price in cents — suffix ¢; fg: white <=0 or >=35, red >=28, else black
     { type: "text", x: 152, y: 9, text: "{tibber_price}",  fontSize: 16, color: "#000000", fontFamily: "Press Start 2P", textAnchor: 'end',
       modifier: (widget, vars) => {
         const n = Number(vars.tibber_price);
         if (isNaN(n)) return {};
         const cents = n * 100;
         const text = cents.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' \u00a2';
-        const color = cents <= 0 || cents >= 28 ? '#ffffff' : cents >= 25 ? '#ff0000' : '#000000';
+        const color = cents <= 0 || cents >= 35 ? '#ffffff' : cents >= 28 ? '#ff0000' : '#000000';
         return { text, color };
       } },
     // Power background: black-inverted <=0, red-inverted >3000, else white
